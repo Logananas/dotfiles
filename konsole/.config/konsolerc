@@ -1,0 +1,22 @@
+MenuBar=Disabled
+
+[Desktop Entry]
+DefaultProfile=Logananas.profile
+
+[General]
+ConfigVersion=1
+
+[MainWindow]
+ToolBarsMovable=Enabled
+
+[MainWindow][Toolbar sessionToolbar]
+ToolButtonStyle=TextOnly
+
+[TabBar]
+TabBarVisibility=AlwaysHideTabBar
+
+[Toolbar sessionToolbar]
+ToolButtonStyle=TextOnly
+
+[UiSettings]
+ColorScheme=

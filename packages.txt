@@ -1,0 +1,41 @@
+# Core WM & Appearance
+i3-wm
+i3blocks
+i3lock
+i3status
+xss-lock
+picom
+rofi
+dmenu
+feh
+arandr
+xorg-xsetroot
+noto-fonts-emoji
+otf-monaspace-nerdfonts
+
+# Terminal, Shell & Editors
+konsole
+starship
+stow
+git
+vim
+nano
+fastfetch
+htop
+
+# Desktop Utilities & System Trays
+dolphin
+chromium
+mpv
+maim
+xclip
+xdotool
+pavucontrol
+blueman
+network-manager-applet
+power-profiles-daemon
+7zip
+unzip
+zip
+wget
+rsync

@@ -1,0 +1,96 @@
+"$schema" = 'https://starship.rs'
+
+format = """
+$os\
+$username\
+$directory\
+$git_branch\
+$git_status\
+$c\
+$rust\
+$python\
+$nodejs\
+$lua\
+$cmd_duration\
+$line_break\
+$character"""
+
+palette = "dracula"
+
+[palettes.dracula]
+background = "#282a36"
+current_line = "#44475a"
+foreground = "#f8f8f2"
+comment = "#6272a4"
+cyan = "#8be9fd"
+green = "#50fa7b"
+orange = "#ffb86c"
+pink = "#ff79c6"
+purple = "#bd93f9"
+red = "#ff5555"
+yellow = "#f1fa8c"
+
+[os]
+disabled = false
+style = "bg:purple fg:background bold"
+format = '[ $symbol]($style)'
+
+[os.symbols]
+Arch = " "
+Linux = " "
+
+[username]
+show_always = true
+style_user = "bg:purple fg:background bold"
+style_root = "bg:red fg:foreground bold"
+format = '[$user ]($style)'
+
+[directory]
+style = "fg:background bg:pink bold"
+format = "[  $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+style = "bg:current_line fg:cyan bold"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bg:current_line fg:yellow bold"
+format = '[$all_status$ahead_behind ]($style)'
+
+[c]
+symbol = " "
+style = "fg:cyan bold"
+format = '[ $symbol($version)]($style)'
+
+[rust]
+symbol = " "
+style = "fg:orange bold"
+format = '[ $symbol($version)]($style)'
+
+[python]
+symbol = " "
+style = "fg:yellow bold"
+format = '[ $symbol($version)]($style)'
+
+[nodejs]
+symbol = " "
+style = "fg:green bold"
+format = '[ $symbol($version)]($style)'
+
+[lua]
+symbol = " "
+style = "fg:purple bold"
+format = '[ $symbol($version)]($style)'
+
+[cmd_duration]
+min_time = 1000
+style = "fg:orange bold"
+format = '[  $duration]($style)'
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'
+vimcmd_symbol = '[❮](bold cyan)'
