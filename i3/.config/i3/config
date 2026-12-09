@@ -25,9 +25,8 @@ client.urgent           #ff5555 #ff5555 #f8f8f2 #ff5555   #ff5555
 
 ### Autostart
 exec_always --no-startup-id picom -b
-exec_always --no-startup-id xsetroot -solid "#10263e"
 exec_always --no-startup-id ~/.screenlayout/monitors.sh
-exec --no-startup-id xrandr --output HDMI-0 --mode 1920x1080 --rate 120
+exec --no-startup-id xrandr --output HDMI-0 --mode 1920x1080 --rate 100
 
 ### Key bindings
 floating_modifier $mod
