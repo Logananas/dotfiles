@@ -126,9 +126,10 @@ bindsym XF86AudioPrev exec playerctl previous
 
 # Screenshots
 bindsym Print exec --no-startup-id maim ~/Pictures/screenshot-$(date +%F-%T).png
-# bindsym Shift+Print exec --no-startup-id maim -s ~/Pictures/screenshot-$(date +%F-%T).png
 bindsym Ctrl+Shift+Print exec --no-startup-id maim -s | xclip -selection clipboard -t image/png
-bindsym Shift+Print exec --no-startup-id maim -s | xclip clipboard -t image/png
+
+# Active monitor -> Clipboard
+bindsym Shift+Print exec --no-startup-id sh -c 'eval $(xdotool getmouselocation --shell) && geom=$(xrandr --query | awk -v mx="$X" -v my="$Y" "/ connected/ { match(\$0, /([0-9]+x[0-9]+)\\+([0-9]+)\\+([0-9]+)/, a); w=substr(a[1],1,index(a[1],"x")-1); h=substr(a[1],index(a[1],"x")+1); if (mx >= a[2] && mx < a[2]+w && my >= a[3] && my < a[3]+h) { print a[0]; exit } }") && maim -g "$geom" | xclip -selection clipboard -t image/png'
 
 # Lock the screen
 bindsym $mod+Shift+x exec i3lock -c 000000
