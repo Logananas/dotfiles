@@ -128,7 +128,7 @@ bindsym XF86AudioPrev exec playerctl previous
 bindsym Print exec --no-startup-id maim ~/Pictures/screenshot-$(date +%F-%T).png
 # bindsym Shift+Print exec --no-startup-id maim -s ~/Pictures/screenshot-$(date +%F-%T).png
 bindsym Ctrl+Shift+Print exec --no-startup-id maim -s | xclip -selection clipboard -t image/png
-bindsym Ctrl+Shift+Print exec --no-startup-id maim -s | xclip clipboard -t image/png
+bindsym Shift+Print exec --no-startup-id maim -s | xclip clipboard -t image/png
 
 # Lock the screen
 bindsym $mod+Shift+x exec i3lock -c 000000
