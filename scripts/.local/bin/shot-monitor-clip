@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+eval "$(xdotool getmouselocation --shell)"
+
+geom=""
+while read -r line; do
+  if [[ "$line" =~ ([0-9]+x[0-9]+)\+([0-9]+)\+([0-9]+) ]]; then
+    w="${BASH_REMATCH[1]%x*}"
+    h="${BASH_REMATCH[1]#*x}"
+    gx="${BASH_REMATCH[2]}"
+    gy="${BASH_REMATCH[3]}"
+    if (( X >= gx && X < gx + w && Y >= gy && Y < gy + h )); then
+      geom="${w}x${h}+${gx}+${gy}"
+      break
+    fi
+  fi
+done < <(xrandr --query | grep " connected")
+
+if [[ -n "$geom" ]]; then
+  maim -g "$geom" | xclip -selection clipboard -t image/png
+else
+  maim | xclip -selection clipboard -t image/png
+fi
