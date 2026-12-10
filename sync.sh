@@ -1,25 +1,66 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
-cd ~/dotfiles
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+usage() {
+    cat <<'EOF'
+Usage: ./sync.sh [--full] [--help]
+
+Default: pull the repo, link all Stow packages, and reload i3 if it is running.
+--full:  also install packages from packages.txt and the optional host list.
+--help:  show this help.
+EOF
+}
+
+FULL=0
+for argument in "$@"; do
+    case "$argument" in
+        --full) FULL=1 ;;
+        --help|-h) usage; exit 0 ;;
+        *) printf 'Unknown option: %s\n\n' "$argument" >&2; usage >&2; exit 2 ;;
+    esac
+done
+
+cd "$SCRIPT_DIR"
 
 echo "Pulling latest dotfiles..."
 git pull --rebase
 
-echo "Linking configs with Stow..."
-# Added 'scripts' so ~/.local/bin stays synced!
-stow -v -R -t "$HOME" i3 i3blocks picom starship fontconfig konsole gtk bash scripts
+STOW_PACKAGES=()
+for package_dir in "$SCRIPT_DIR"/*/; do
+    [[ -d "$package_dir" ]] || continue
+    if find "$package_dir" -mindepth 1 -maxdepth 1 -name '.*' -print -quit | grep -q .; then
+        package_name="${package_dir%/}"
+        STOW_PACKAGES+=("${package_name##*/}")
+    fi
+done
 
-# Only run pacman and fc-cache if you pass --full (e.g. ./sync.sh --full)
-if [[ "$1" == "--full" ]]; then
-    echo "Installing missing packages..."
-    sudo pacman -S --needed $(grep -vE '^\s*#|^\s*$' packages.txt)
+if ((${#STOW_PACKAGES[@]} == 0)); then
+    printf 'No Stow packages found in %s\n' "$SCRIPT_DIR" >&2
+    exit 1
+fi
 
-    # Optional: if you create packages-laptop.txt or packages-desktop.txt
-    HOST_PKGS="packages-$(hostname).txt"
-    if [[ -f "$HOST_PKGS" ]]; then
-        echo "Installing $HOST_PKGS..."
-        sudo pacman -S --needed $(grep -vE '^\s*#|^\s*$' "$HOST_PKGS")
+echo "Linking Stow packages: ${STOW_PACKAGES[*]}"
+stow --dir "$SCRIPT_DIR" --target "$HOME" --restow --verbose "${STOW_PACKAGES[@]}"
+
+install_package_file() {
+    local package_file="$1"
+    local -a packages=()
+
+    mapfile -t packages < <(sed 's/#.*//' "$package_file" | awk 'NF { print $1 }')
+    if ((${#packages[@]})); then
+        echo "Installing packages from ${package_file##*/}..."
+        sudo pacman -S --needed "${packages[@]}"
+    fi
+}
+
+if ((FULL)); then
+    install_package_file "$SCRIPT_DIR/packages.txt"
+
+    HOST_PACKAGE_FILE="$SCRIPT_DIR/packages-$(hostname).txt"
+    if [[ -f "$HOST_PACKAGE_FILE" ]]; then
+        install_package_file "$HOST_PACKAGE_FILE"
     fi
 
     echo "Refreshing font cache..."

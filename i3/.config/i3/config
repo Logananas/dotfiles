@@ -129,7 +129,7 @@ bindsym Print exec --no-startup-id maim ~/Pictures/screenshot-$(date +%F-%T).png
 bindsym Ctrl+Shift+Print exec --no-startup-id maim -s | xclip -selection clipboard -t image/png
 
 # Active monitor -> Clipboard
-bindsym Shift+Print exec --no-startup-id ~/dotfiles/.local/bin/shot-monitor-clip
+bindsym Shift+Print exec --no-startup-id ~/.local/bin/shot-monitor-clip
 
 # Lock the screen
 bindsym $mod+Shift+x exec i3lock -c 000000
@@ -140,7 +140,7 @@ for_window [window_role="dialog"] floating enable
 for_window [window_type="dialog"] floating enable
 popup_during_fullscreen smart
 
-exec_always --no-startup-id sh -c 'sleep 1 && feh --no-fehbg --bg-fill ~/dotfiles/Images/FallenOurple.png /home/logananas/dotfiles/Images/Black1x1.png /home/logananas/dotfiles/Images/Black1x1.png'
+exec_always --no-startup-id sh -c 'sleep 1 && feh --no-fehbg --bg-fill ~/dotfiles/Images/FallenOurple.png ~/dotfiles/Images/Black1x1.png ~/dotfiles/Images/Black1x1.png'
 
 ### Status bar (Dracula)
 bar {
