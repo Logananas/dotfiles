@@ -1,54 +1,56 @@
 # Dotfiles
 
-Personal Arch Linux settings managed with Git and GNU Stow. Each top-level app
-folder is a Stow package. Its contents mirror paths under your home directory:
-`kitty/.config/kitty/kitty.conf` links to `~/.config/kitty/kitty.conf`.
+Personal Arch Linux configuration files, managed with Git and GNU Stow.
 
-The sync script discovers packages automatically. A folder is treated as a
-package when it contains a hidden file or directory at its root. `Images/` is
-therefore kept as repository assets, not linked into your home directory.
+## How It Is Organized
 
-## New Machine
+Each app folder is a Stow package. Files inside it use the same relative paths
+they should have in your home directory. For example,
+`i3/.config/i3/config` becomes `~/.config/i3/config`.
 
-Install Git, GitHub CLI, and Stow, then authenticate:
+The sync script automatically treats a top-level folder as a package when it
+contains a hidden file or directory. `Images/` has no hidden files at its root,
+so it stays in the repository and is not linked into your home directory.
+
+## Set Up A Machine
+
+Install Git, GitHub CLI, and Stow, then authenticate with GitHub:
 
 ```bash
 sudo pacman -S --needed git github-cli stow
 gh auth login
 ```
 
-Clone the repo:
+Clone the repository:
 
 ```bash
 gh repo clone Logananas/dotfiles ~/dotfiles
 cd ~/dotfiles
 ```
 
-Back up existing config paths before Stow links them. The backup keeps each
-path under `~/dotfiles-backup/` and skips paths that do not exist:
+Before syncing, back up any existing files that conflict with these configs.
+The package paths currently map to `.bashrc`, `.config/`, and `.local/` paths
+under your home directory. Stow will report a conflict rather than replace an
+existing file.
 
-```bash
-for path in .bashrc .config/i3 .config/i3blocks .config/picom .config/starship.toml .config/fontconfig .config/konsolerc .config/gtk-3.0 .config/kdeglobals .local/share/konsole .local/bin/shot-monitor-clip; do
-  if [[ -e "$HOME/$path" || -L "$HOME/$path" ]]; then
-    mkdir -p "$HOME/dotfiles-backup/$(dirname "$path")"
-    mv "$HOME/$path" "$HOME/dotfiles-backup/$path"
-  fi
-done
-
-```
-
-Install packages and link configs:
+Link the configs and install the listed Arch packages:
 
 ```bash
 ./sync.sh --full
 ```
 
-Use `./sync.sh` on later runs to pull and link configs without installing
-packages. Use `./sync.sh --help` to see the available options.
+## Keep Configs In Sync
 
-## Daily Sync
+Run the regular sync command to pull repository updates and re-link the Stow
+packages:
 
-Edit the files in the repo, then commit and push them:
+```bash
+./sync.sh
+```
+
+The script uses `git pull --rebase`, so commit or stash local repository changes
+before running it. It does not push changes. To share an edit, commit and push
+it yourself:
 
 ```bash
 git add -A
@@ -56,26 +58,27 @@ git commit -m "Update dotfiles"
 git push
 ```
 
-On another machine, run `~/dotfiles/sync.sh`. The script pulls changes and
-re-links all discovered Stow packages. It does not push local changes.
+`./sync.sh --full` also installs packages from `packages.txt` and, when present,
+`packages-<hostname>.txt`. It refreshes the font cache in full mode. Both sync
+modes reload i3 when it is running. Run `./sync.sh --help` for the command
+options.
 
-## Add An App Or Config
+## Add A Config
 
-Create a top-level folder for the app and mirror the path it should have under
-your home directory. For example:
+Create a file inside an app package using its intended path under your home
+directory. For example, to add an i3 config:
 
 ```text
-kitty/
+i3/
 └── .config/
-    └── kitty/
-        └── kitty.conf
+    └── i3/
+        └── config
 ```
 
-Put the app's config files there, then run `./sync.sh`. No change to the sync
-script is needed. To add just one more config to an existing app, place it at
-the matching path inside that app's folder.
+To add another app, create a top-level folder and mirror the desired home path
+inside it. The sync script will discover the package automatically; no script
+change is needed. Back up any existing destination file before syncing.
 
-If the app needs an Arch package, add its package name to `packages.txt`.
-Packages needed on only one computer can go in
-`packages-<hostname>.txt`, where `<hostname>` is the output of `hostname`.
-These lists are installed by `./sync.sh --full`.
+Add required Arch package names, one per line, to `packages.txt`. For packages
+needed only on one machine, use `packages-<hostname>.txt`, where the hostname
+matches the output of `hostname`. These package lists are used by `--full`.
