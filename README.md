@@ -9,8 +9,10 @@ they should have in your home directory. For example,
 `i3/.config/i3/config` becomes `~/.config/i3/config`.
 
 The sync script automatically treats a top-level folder as a package when it
-contains a hidden file or directory. `Images/` has no hidden files at its root,
-so it stays in the repository and is not linked into your home directory.
+contains a hidden file or directory. `Images/` contains wallpaper files tracked
+by Git, so they are downloaded with repository updates. It is not a Stow
+package, so the images remain in the checkout instead of being linked elsewhere
+in your home directory.
 
 ## Set Up A Machine
 
